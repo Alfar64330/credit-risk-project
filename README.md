@@ -5,6 +5,23 @@
 предсказать вероятность дефолта. Датасет: German Credit (1000 строк, 20 признаков).
 
 ## Результаты
+
+Полный анализ — в ноутбуке [03_portfolio.ipynb](03_portfolio.ipynb).
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Alfar64330/credit-risk-project/blob/master/03_portfolio.ipynb)
+
+| Модель | ROC-AUC (cv) | ROC-AUC (тест) | Лучший порог | Мин. издержки |
+|---|---|---|---|---|
+| LogReg (tuned) | 0.793 | 0.746 | 0.2 | 115 |
+| Boost (tuned) | 0.781 | 0.764 | 0.1 | 110* |
+| RandomForest | 0.784 | 0.758 | 0.2 | 134 |
+
+\* Boost достиг минимума вырожденной стратегией «отказ всем» (FN=0, FP=110) — фактически не использует модель.
+
+**Главный вывод:** на выборке из 680 строк сложные модели не превзошли логистическую регрессию. Выбрана LogReg со стандартизацией и порогом 0.2.
+
+
+## Результаты
 | Модель | ROC-AUC (5-fold CV) |
 |---|---|
 | Dummy (baseline) | 0.700 accuracy (test) |
